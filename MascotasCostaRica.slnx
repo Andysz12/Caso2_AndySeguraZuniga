@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="MascotasCostaRica.Domain/MascotasCostaRica.Domain.csproj" />
+  <Project Path="MascotasCostaRica.Infrastructure/MascotasCostaRica.Infrastructure.csproj" />
+  <Project Path="MascotasCostaRica.Application/MascotasCostaRica.Application.csproj" />
+  <Project Path="MascotasCostaRica/MascotasCostaRica.csproj" />
+  <Project Path="MascotasCostaRica.API/MascotasCostaRica.API.csproj" />
+</Solution>

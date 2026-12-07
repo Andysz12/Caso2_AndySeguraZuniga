@@ -1,0 +1,40 @@
+@baseUrl = https://localhost:7291
+
+### Listar dueños
+GET {{baseUrl}}/api/duenos
+
+### Crear dueño
+POST {{baseUrl}}/api/duenos
+Content-Type: application/json
+
+{
+  "nombre": "Carlos Vargas",
+  "telefono": "88881234"
+}
+
+### Listar mascotas
+GET {{baseUrl}}/api/mascotas
+
+### Crear mascota
+POST {{baseUrl}}/api/mascotas
+Content-Type: application/json
+
+{
+  "nombre": "Max",
+  "especie": "Perro",
+  "edad": 4,
+  "duenoId": 1
+}
+
+### Próximas citas
+GET {{baseUrl}}/api/citas/futuras
+
+### Agendar cita
+POST {{baseUrl}}/api/citas
+Content-Type: application/json
+
+{
+  "mascotaId": 1,
+  "fechaHora": "2026-12-10T09:00:00",
+  "motivo": "Consulta general"
+}

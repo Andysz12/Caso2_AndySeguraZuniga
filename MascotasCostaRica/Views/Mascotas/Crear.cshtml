@@ -1,0 +1,37 @@
+@model MascotaDto
+@{
+    ViewData["Title"] = "Registrar mascota";
+}
+<h1 class="h2 mb-3">Registrar mascota</h1>
+<div class="card shadow-sm"><div class="card-body">
+    <form asp-action="Crear" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="Nombre" class="form-label">Nombre de la mascota</label>
+            <input asp-for="Nombre" class="form-control" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Especie" class="form-label">Especie</label>
+            <input asp-for="Especie" class="form-control" placeholder="Perro, gato, ave..." />
+            <span asp-validation-for="Especie" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Edad" class="form-label">Edad (años)</label>
+            <input asp-for="Edad" type="number" min="0" class="form-control" />
+            <span asp-validation-for="Edad" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="DuenoId" class="form-label">Dueño</label>
+            <select asp-for="DuenoId" asp-items="ViewBag.Duenos" class="form-select">
+                <option value="">Seleccione un dueño</option>
+            </select>
+            <span asp-validation-for="DuenoId" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

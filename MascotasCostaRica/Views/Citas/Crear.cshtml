@@ -1,0 +1,31 @@
+@model CitaDto
+@{
+    ViewData["Title"] = "Agendar cita";
+}
+<h1 class="h2 mb-3">Agendar cita médica</h1>
+<div class="card shadow-sm"><div class="card-body">
+    <form asp-action="Crear" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="MascotaId" class="form-label">Mascota</label>
+            <select asp-for="MascotaId" asp-items="ViewBag.Mascotas" class="form-select">
+                <option value="">Seleccione una mascota</option>
+            </select>
+            <span asp-validation-for="MascotaId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="FechaHora" class="form-label">Fecha y hora</label>
+            <input asp-for="FechaHora" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+            <span asp-validation-for="FechaHora" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Motivo" class="form-label">Motivo de la consulta</label>
+            <textarea asp-for="Motivo" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Motivo" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-success">Agendar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

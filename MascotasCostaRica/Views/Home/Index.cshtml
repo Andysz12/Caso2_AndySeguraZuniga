@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold">Bienvenido a Mascotas Costa Rica</h1>
+        <p class="col-md-9 fs-5">Sistema de administración de dueños, mascotas y citas médicas de la clínica veterinaria.</p>
+        <a class="btn btn-success btn-lg" asp-controller="Citas" asp-action="Index">Consultar próximas citas</a>
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm"><div class="card-body">
+            <h2 class="h5">Dueños</h2><p>Registrar y administrar la información de los propietarios.</p>
+            <a asp-controller="Duenos" asp-action="Index" class="btn btn-outline-success">Administrar dueños</a>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm"><div class="card-body">
+            <h2 class="h5">Mascotas</h2><p>Registrar mascotas y consultar cuáles pertenecen a cada dueño.</p>
+            <a asp-controller="Mascotas" asp-action="Index" class="btn btn-outline-success">Administrar mascotas</a>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm"><div class="card-body">
+            <h2 class="h5">Citas médicas</h2><p>Agendar citas y consultar el historial médico de cada mascota.</p>
+            <a asp-controller="Citas" asp-action="Index" class="btn btn-outline-success">Administrar citas</a>
+        </div></div>
+    </div>
+</div>
